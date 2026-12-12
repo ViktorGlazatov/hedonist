@@ -75,15 +75,26 @@ button { font: inherit; cursor: pointer; }
 .hero .wrap { padding-block: 96px 88px; }
 .tagline { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 3vw, 34px); letter-spacing: .04em; color: #F3E9DA; text-shadow: 0 2px 16px rgba(0,0,0,.6); pointer-events: none; }
 .tagline em { color: #E1A23F; }
-/* v9 (2026-12-12): more air on the first screen */
-.hero .wrap { gap: clamp(56px, 8vw, 120px); padding-block: clamp(112px, 15vh, 168px) clamp(124px, 16vh, 176px); }
-.hero h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1.14; }
-.hero .lede { margin-top: 34px; line-height: 1.75; max-width: 42ch; }
-.hero .ctas { margin-top: 46px; }
-.hero .facts { margin-top: 56px; gap: 14px 36px; }
-.hero .boxart { width: 100%; max-width: 470px; justify-self: end; }
-.tagline { bottom: 36px; }
-@media (max-width: 760px) { .hero .wrap { padding-top: 76px; gap: 52px; } .hero .boxart { justify-self: stretch; max-width: none; } }
+/* v10 (2026-12-12): even more air; buttons come right after the headline, the lede sits below them.
+   Text block uses display:contents so the box can slot between headline and buttons on phones. */
+.hero .wrap { grid-template-columns: 1.1fr .9fr; grid-template-areas: "eye box" "h1 box" "cta box" "lede box" "facts box";
+  column-gap: clamp(64px, 9vw, 140px); row-gap: 0; align-items: start; align-content: center;
+  padding-block: clamp(132px, 18vh, 200px) clamp(148px, 19vh, 210px); }
+.hero .wrap > div { display: contents; }
+.hero .eyebrow { grid-area: eye; }
+.hero h1 { grid-area: h1; margin-top: 22px !important; font-size: clamp(42px, 5.4vw, 74px); line-height: 1.14; }
+.hero .ctas { grid-area: cta; margin-top: 60px; }
+.hero .lede { grid-area: lede; margin-top: 56px; line-height: 1.8; max-width: 44ch; }
+.hero .facts { grid-area: facts; margin-top: 64px; gap: 14px 36px; }
+.hero .boxart { grid-area: box; align-self: center; width: 100%; max-width: 460px; justify-self: end; }
+.tagline { bottom: 40px; }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "eye" "h1" "box" "cta" "lede" "facts"; padding-top: 84px; }
+  .hero .boxart { justify-self: stretch; max-width: none; margin: 48px 0 0 !important; }
+  .hero .ctas { margin-top: 48px; }
+  .hero .lede { margin-top: 44px; }
+  .hero .facts { margin-top: 48px; }
+}
 /* v9: headline words ignite like neon, smoothly with no flicker: turquoise glow, then settle into the page's own colors.
    "Chocolate" and "at our table" are there from the start and stay still. */
 @media (prefers-reduced-motion: no-preference) {
@@ -359,11 +370,11 @@ footer.site .mark { font-size: 22px; color: var(--ink); }
       <div>
         <p class="eyebrow">Handmade in Los Angeles · small batches</p>
         <h1 style="margin-top:16px">Chocolate <span class="ig" style="--i:0">the</span> <span class="ig" style="--i:1">way</span> <span class="ig" style="--i:2">it</span> <span class="ig" style="--i:3">is</span> <span class="ig" style="--i:4">served</span> <em>at our table</em></h1>
-        <p class="lede">Chocolate for people who take pleasure seriously. Every bonbon is made by hand in small batches, with French technique, California pistachios and dates, and the spices of the East.</p>
         <div class="ctas">
           <a class="btn solid" href="#build">Build your box</a>
           <a class="btn ghost" href="#collections">See the flavors</a>
         </div>
+        <p class="lede">Chocolate for people who take pleasure seriously. Every bonbon is made by hand in small batches, with French technique, California pistachios and dates, and the spices of the East.</p>
         <div class="facts"><span>Every flavor lists its ingredients</span><span>No-melt delivery across LA</span><span>Pickup at the studio</span></div>
       </div>
       <figure class="boxart"><img src="media/box.jpg" width="1200" height="900" alt="An open gift box of dark and white chocolate truffles"><figcaption>A box of twelve · Silk Road</figcaption></figure>

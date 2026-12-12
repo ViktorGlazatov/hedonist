@@ -69,7 +69,6 @@ button { font: inherit; cursor: pointer; }
 /* hero sits on a muted, looping video; text colors stay light in both themes because the overlay is always dark */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #1F130E;
   --ink: #F3E9DA; --ink-soft: #E2D3BE; --ink-mute: #C9B59C; --saffron: #E1A23F; --saffron-ink: #2A1A13; color: var(--ink); }
-.hero .bgvideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,12,8,.86) 0%, rgba(20,12,8,.62) 55%, rgba(20,12,8,.38) 100%), linear-gradient(0deg, rgba(20,12,8,.7), transparent 40%); }
 .hero h1, .hero .lede { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
 .hero .wrap { padding-block: 96px 88px; }
@@ -79,10 +78,6 @@ button { font: inherit; cursor: pointer; }
 .soundbtn:hover { background: rgba(20,12,8,.65); }
 .soundbtn .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
 .soundbtn .eq i { width: 2px; height: 4px; background: #E1A23F; border-radius: 1px; }
-.soundbtn[aria-pressed="true"] .eq i { animation: eq 1.1s ease-in-out infinite alternate; }
-.soundbtn[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.4s; }
-.soundbtn[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.8s; }
-@keyframes eq { from { height: 3px; } to { height: 12px; } }
 .boxart { margin: 0; position: relative; }
 .boxart img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(225,162,63,.35); }
 .boxart figcaption { margin-top: 12px; text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); }
@@ -206,16 +201,8 @@ footer.site { border-top: 1px solid var(--line); }
 footer.site .wrap { padding-block: 40px 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; font-size: 14px; color: var(--ink-mute); }
 footer.site .mark { font-size: 22px; color: var(--ink); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .boxart img { animation: settle .9s cubic-bezier(.2,.8,.2,1) both; }
-  .tagline { animation: reveal 2.6s ease-out 1.2s both; }
-  @keyframes reveal { from { opacity: 0; letter-spacing: .3em; filter: blur(6px); } to { opacity: 1; letter-spacing: .04em; filter: none; } }
-  @keyframes settle { from { transform: translateY(-14px) scale(.97); opacity: .0; } to { transform: none; opacity: 1; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero .bgvideo { display: none; }
-  .hero { background: #1F130E url("media/hero-poster.jpg") center / cover; }
-}
+/* static hero: a still frame of the plantation, no video and no entrance effects */
+.hero { background: #1F130E url("media/hero-still.jpg") center / cover; }
 </style>
 
 <p style="margin:0;padding:7px 16px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);background:var(--cacao-2)">Concept website · portfolio project · not a real shop · Variant 1 · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Final version</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="hedonist-market-analysis.pdf" target="_blank" rel="noopener">Market analysis (PDF)</a></p>
@@ -235,7 +222,6 @@ footer.site .mark { font-size: 22px; color: var(--ink); }
 
 <main id="top">
   <section class="hero">
-    <video class="bgvideo" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="wrap">
       <div>
         <p class="eyebrow">Handmade in Los Angeles · small batches</p>
