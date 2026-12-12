@@ -75,27 +75,6 @@ button { font: inherit; cursor: pointer; }
 .hero .wrap { padding-block: 96px 88px; }
 .tagline { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 3vw, 34px); letter-spacing: .04em; color: #F3E9DA; text-shadow: 0 2px 16px rgba(0,0,0,.6); pointer-events: none; }
 .tagline em { color: #E1A23F; }
-/* v9 (2026-12-12): more air on the first screen */
-.hero .wrap { gap: clamp(56px, 8vw, 120px); padding-block: clamp(112px, 15vh, 168px) clamp(124px, 16vh, 176px); }
-.hero h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1.14; }
-.hero .lede { margin-top: 34px; line-height: 1.75; max-width: 42ch; }
-.hero .ctas { margin-top: 46px; }
-.hero .facts { margin-top: 56px; gap: 14px 36px; }
-.hero .boxart { width: 100%; max-width: 470px; justify-self: end; }
-.tagline { bottom: 36px; }
-@media (max-width: 760px) { .hero .wrap { padding-top: 76px; gap: 52px; } .hero .boxart { justify-self: stretch; max-width: none; } }
-/* v9: headline words ignite like neon, smoothly with no flicker: turquoise glow, then settle into the page's own colors.
-   "Chocolate" and "at our table" are there from the start and stay still. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 .ig { animation: ignite 2.6s ease-in-out both; animation-delay: calc(.7s + var(--i) * .34s); }
-  .tagline { animation-delay: 4.4s !important; }
-}
-@keyframes ignite {
-  0%   { opacity: 0;   color: #C6FFF8; text-shadow: none; }
-  32%  { opacity: 1;   color: #C6FFF8; text-shadow: 0 0 5px #7FF7EC, 0 0 16px #2EE6D6, 0 0 40px #14B8A6, 0 0 70px rgba(20,184,166,.5); }
-  55%  { opacity: 1;   color: #C6FFF8; text-shadow: 0 0 5px #7FF7EC, 0 0 16px #2EE6D6, 0 0 40px #14B8A6, 0 0 70px rgba(20,184,166,.5); }
-  100% { opacity: 1;   color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
-}
 .soundbtn { position: absolute; top: 20px; right: max(16px, env(safe-area-inset-right, 0px)); z-index: 1; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(225,162,63,.55); background: rgba(20,12,8,.45); backdrop-filter: blur(6px); color: #F3E9DA; border-radius: 999px; padding: 7px 16px 7px 12px; font-size: 13px; letter-spacing: .06em; }
 .soundbtn:hover { background: rgba(20,12,8,.65); }
 .soundbtn .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
@@ -260,7 +239,7 @@ footer.site .mark { font-size: 22px; color: var(--ink); }
     <div class="wrap">
       <div>
         <p class="eyebrow">Handmade in Los Angeles · small batches</p>
-        <h1 style="margin-top:16px">Chocolate <span class="ig" style="--i:0">the</span> <span class="ig" style="--i:1">way</span> <span class="ig" style="--i:2">it</span> <span class="ig" style="--i:3">is</span> <span class="ig" style="--i:4">served</span> <em>at our table</em></h1>
+        <h1 style="margin-top:16px">Chocolate the way it is served <em>at our table</em></h1>
         <p class="lede">Chocolate for people who take pleasure seriously. Every bonbon is made by hand in small batches, with French technique, California pistachios and dates, and the spices of the East.</p>
         <div class="ctas">
           <a class="btn solid" href="#build">Build your box</a>
