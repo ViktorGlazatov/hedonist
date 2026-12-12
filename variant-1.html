@@ -1,0 +1,600 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hedonist Chocolate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: a single long page, dark cacao ground, one saffron accent; sections alternate cacao / parchment bands. */
+:root {
+  --cacao: #1F130E; --cacao-2: #2A1A13; --parch: #F5EEE3; --parch-2: #EDE2D1;
+  --ink: #F3E9DA; --ink-soft: #D6C4AB; --ink-mute: #A8927A;
+  --saffron: #E1A23F; --saffron-ink: #2A1A13; --pomegranate: #B5404F;
+  --line: rgba(225, 162, 63, .28); --card: #2A1A13; --card-line: #3C2A20;
+  --band-ink: #2A1A13; --band-soft: #5B4636; --band-line: #DCCBB3;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Rubik', 'Segoe UI', Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --cacao: #F7F1E7; --cacao-2: #EFE5D6; --parch: #2A1A13; --parch-2: #22150F;
+  --ink: #24150F; --ink-soft: #4E3B2E; --ink-mute: #7A6552;
+  --saffron: #9A5F12; --saffron-ink: #FBF6EE; --pomegranate: #9E2B3A;
+  --line: rgba(154, 95, 18, .3); --card: #FBF6EE; --card-line: #E2D4BF;
+  --band-ink: #F3E9DA; --band-soft: #D6C4AB; --band-line: #4A3628;
+  color-scheme: light } }
+:root[data-theme="light"] {
+  --cacao: #F7F1E7; --cacao-2: #EFE5D6; --parch: #2A1A13; --parch-2: #22150F;
+  --ink: #24150F; --ink-soft: #4E3B2E; --ink-mute: #7A6552;
+  --saffron: #9A5F12; --saffron-ink: #FBF6EE; --pomegranate: #9E2B3A;
+  --line: rgba(154, 95, 18, .3); --card: #FBF6EE; --card-line: #E2D4BF;
+  --band-ink: #F3E9DA; --band-soft: #D6C4AB; --band-line: #4A3628;
+  color-scheme: light }
+
+body { background: var(--cacao); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; font-weight: 300; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--cacao); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--saffron); font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* girih star band */
+.girih { height: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23E1A23F' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M28 2l5 7 9 1-6 6 2 9-10-4-10 4 2-9-6-6 9-1z'/%3E%3Cpath d='M0 14h10M46 14h10'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; opacity: .9; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--cacao) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
+.mark { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+.mark i { color: var(--saffron); font-weight: 500; }
+.nav { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 14px; color: var(--ink-soft); }
+.nav a:hover { color: var(--ink); }
+.cartbtn { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; white-space: nowrap; }
+.cartbtn b { color: var(--saffron); font-weight: 500; }
+@media (max-width: 760px) { .nav { display: none; } .cartbtn { margin-left: auto; } }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-block: 72px 64px; }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); }
+.hero h1 em { color: var(--saffron); font-style: italic; }
+.hero .lede { font-size: 19px; color: var(--ink-soft); max-width: 46ch; margin-top: 22px; }
+.ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+.btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 12px 24px; font-size: 15px; font-weight: 400; border: 1px solid var(--saffron); }
+.btn.solid { background: var(--saffron); color: var(--saffron-ink); }
+.btn.ghost { color: var(--ink); background: transparent; }
+.facts { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 36px; font-size: 13px; color: var(--ink-mute); }
+.facts span::before { content: "✦ "; color: var(--saffron); }
+/* hero sits on a muted, looping video; text colors stay light in both themes because the overlay is always dark */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #1F130E;
+  --ink: #F3E9DA; --ink-soft: #E2D3BE; --ink-mute: #C9B59C; --saffron: #E1A23F; --saffron-ink: #2A1A13; color: var(--ink); }
+.hero .bgvideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,12,8,.86) 0%, rgba(20,12,8,.62) 55%, rgba(20,12,8,.38) 100%), linear-gradient(0deg, rgba(20,12,8,.7), transparent 40%); }
+.hero h1, .hero .lede { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.hero .wrap { padding-block: 96px 88px; }
+.tagline { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 3vw, 34px); letter-spacing: .04em; color: #F3E9DA; text-shadow: 0 2px 16px rgba(0,0,0,.6); pointer-events: none; }
+.tagline em { color: #E1A23F; }
+/* v9 (2026-12-12): more air on the first screen */
+.hero .wrap { gap: clamp(56px, 8vw, 120px); padding-block: clamp(112px, 15vh, 168px) clamp(124px, 16vh, 176px); }
+.hero h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1.14; }
+.hero .lede { margin-top: 34px; line-height: 1.75; max-width: 42ch; }
+.hero .ctas { margin-top: 46px; }
+.hero .facts { margin-top: 56px; gap: 14px 36px; }
+.hero .boxart { width: 100%; max-width: 470px; justify-self: end; }
+.tagline { bottom: 36px; }
+@media (max-width: 760px) { .hero .wrap { padding-top: 76px; gap: 52px; } .hero .boxart { justify-self: stretch; max-width: none; } }
+/* v9: headline words ignite like neon, smoothly with no flicker: turquoise glow, then settle into the page's own colors.
+   "Chocolate" and "at our table" are there from the start and stay still. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .ig { animation: ignite 2.6s ease-in-out both; animation-delay: calc(.7s + var(--i) * .34s); }
+  .tagline { animation-delay: 4.4s !important; }
+}
+@keyframes ignite {
+  0%   { opacity: 0;   color: #C6FFF8; text-shadow: none; }
+  32%  { opacity: 1;   color: #C6FFF8; text-shadow: 0 0 5px #7FF7EC, 0 0 16px #2EE6D6, 0 0 40px #14B8A6, 0 0 70px rgba(20,184,166,.5); }
+  55%  { opacity: 1;   color: #C6FFF8; text-shadow: 0 0 5px #7FF7EC, 0 0 16px #2EE6D6, 0 0 40px #14B8A6, 0 0 70px rgba(20,184,166,.5); }
+  100% { opacity: 1;   color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+}
+.soundbtn { position: absolute; top: 20px; right: max(16px, env(safe-area-inset-right, 0px)); z-index: 1; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(225,162,63,.55); background: rgba(20,12,8,.45); backdrop-filter: blur(6px); color: #F3E9DA; border-radius: 999px; padding: 7px 16px 7px 12px; font-size: 13px; letter-spacing: .06em; }
+.soundbtn:hover { background: rgba(20,12,8,.65); }
+.soundbtn .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.soundbtn .eq i { width: 2px; height: 4px; background: #E1A23F; border-radius: 1px; }
+.soundbtn[aria-pressed="true"] .eq i { animation: eq 1.1s ease-in-out infinite alternate; }
+.soundbtn[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.4s; }
+.soundbtn[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.8s; }
+@keyframes eq { from { height: 3px; } to { height: 12px; } }
+.boxart { margin: 0; position: relative; }
+.boxart img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(225,162,63,.35); }
+.boxart figcaption { margin-top: 12px; text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); }
+
+/* bonbon art */
+.bb { border-radius: 50%; position: relative; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.38), transparent 34%), var(--c1); box-shadow: inset -6px -8px 14px rgba(0,0,0,.35), 0 6px 10px rgba(0,0,0,.35); }
+.bb::after { content: ""; position: absolute; inset: 26%; border-radius: 50%; background: var(--c2); opacity: .85; mix-blend-mode: soft-light; }
+.bb.sq { border-radius: 22%; }
+.bb.dome::after { inset: 14% 40% 60% 18%; border-radius: 50%; background: #fff; opacity: .25; mix-blend-mode: normal; }
+
+/* founder band */
+.band { background: var(--parch); color: var(--band-ink); }
+.band .wrap { padding-block: 80px; }
+.founder { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: center; }
+.portrait { aspect-ratio: 3 / 4; max-width: 100%; border-radius: 160px 160px 12px 12px; background: repeating-linear-gradient(135deg, var(--parch-2) 0 12px, transparent 12px 24px), var(--parch-2); border: 1px solid var(--band-line); display: grid; place-items: end center; padding: 20px; text-align: center; font-size: 13px; color: var(--band-soft); }
+.founder blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.25; font-style: italic; }
+.founder .sig { margin-top: 22px; font-size: 14px; color: var(--band-soft); }
+.founder .sig b { color: var(--band-ink); font-weight: 500; }
+@media (max-width: 760px) { .hero .wrap { padding-bottom: 96px; } .hero .wrap, .founder { grid-template-columns: 1fr; } .portrait { max-width: 240px; } .boxart { margin-bottom: 30px; } }
+
+/* sections */
+.sec .wrap { padding-block: 88px; }
+.sechead { display: grid; gap: 14px; max-width: 64ch; margin-bottom: 40px; }
+.sechead h2 { font-size: clamp(36px, 4.6vw, 56px); }
+.sechead p { color: var(--ink-soft); font-size: 17px; }
+
+/* collections */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.tab { border: 1px solid var(--line); background: transparent; color: var(--ink-soft); padding: 8px 18px; border-radius: 999px; font-size: 14px; }
+.tab[aria-selected="true"] { background: var(--saffron); color: var(--saffron-ink); border-color: var(--saffron); }
+.linenote { color: var(--ink-mute); font-size: 14px; margin: -12px 0 24px; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; padding: 22px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 16px; align-content: start; }
+.card .bb { width: 64px; height: 64px; grid-row: span 2; }
+.card h3 { font-size: 24px; align-self: end; }
+.card .notes { font-size: 14px; color: var(--ink-soft); }
+.card dl { grid-column: 1 / -1; margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+.card dt { color: var(--ink-mute); }
+.card dd { margin: 0; color: var(--ink-soft); }
+.card .row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--card-line); }
+.card .price { font-size: 14px; color: var(--ink-mute); }
+.add { background: transparent; color: var(--saffron); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+.add:disabled { opacity: .4; cursor: not-allowed; }
+.tag { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pomegranate); margin-left: 6px; }
+
+/* builder */
+.builder { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+.sizes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.size { border: 1px solid var(--card-line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 10px 16px; font-size: 14px; text-align: left; }
+.size[aria-pressed="true"] { border-color: var(--saffron); box-shadow: inset 0 0 0 1px var(--saffron); }
+.size small { display: block; color: var(--ink-mute); font-size: 12px; }
+.slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; background: linear-gradient(160deg, #3A2418, #160D09); padding: 18px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(225,162,63,.35); }
+.slot { aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(225,162,63,.45); background: transparent; padding: 0; }
+.slot .bb { width: 100%; height: 100%; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.pick { display: flex; align-items: center; gap: 8px; border: 1px solid var(--card-line); background: var(--card); color: var(--ink-soft); border-radius: 999px; padding: 4px 12px 4px 4px; font-size: 13px; }
+.pick .bb { width: 24px; height: 24px; box-shadow: none; }
+.summary { background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; padding: 24px; display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
+.summary .big { font-family: var(--font-display); font-size: 44px; line-height: 1; }
+.summary ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); max-height: 180px; overflow: auto; }
+.summary .hint { font-size: 13px; color: var(--ink-mute); }
+@media (max-width: 860px) { .builder { grid-template-columns: 1fr; } .summary { position: static; } .slots { grid-template-columns: repeat(4, 1fr); } }
+
+/* story */
+.story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.story article { display: grid; gap: 10px; border-top: 1px solid var(--band-line); padding-top: 20px; }
+.story h3 { font-size: 28px; }
+.story img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+.story p { font-size: 15px; color: var(--band-soft); }
+.ph { display: inline-block; background: var(--parch-2); border: 1px dashed var(--band-line); border-radius: 4px; padding: 0 6px; font-size: .92em; }
+@media (max-width: 860px) { .story { grid-template-columns: 1fr; } }
+
+/* gifts */
+.gifts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; }
+.gift { border: 1px solid var(--card-line); background: var(--card); border-radius: 12px; padding: 24px; display: grid; gap: 10px; align-content: start; }
+.gift { overflow: hidden; }
+.gift img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: -24px -24px 8px; aspect-ratio: 8 / 5; object-fit: cover; }
+.gift h3 { font-size: 28px; }
+.gift p { font-size: 14px; color: var(--ink-soft); }
+.gift .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-mute); border-top: 1px solid var(--card-line); padding-top: 12px; margin-top: 6px; }
+.gift .meta b { color: var(--saffron); font-weight: 500; }
+
+/* delivery */
+.deliv { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: start; }
+.tablebox { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--card-line); }
+th { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); font-weight: 500; }
+td.r, th.r { text-align: right; }
+.promise { display: grid; gap: 16px; }
+.promise div { border-left: 2px solid var(--saffron); padding-left: 16px; }
+.promise h3 { font-size: 24px; }
+.promise p { font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 860px) { .deliv { grid-template-columns: 1fr; } }
+
+/* club */
+.club { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; border: 1px solid var(--line); border-radius: 16px; padding: 40px; background: radial-gradient(120% 140% at 100% 0%, rgba(225,162,63,.16), transparent 60%), var(--cacao-2); }
+.club h2 { font-size: clamp(32px, 4vw, 48px); }
+.club p { color: var(--ink-soft); margin-top: 10px; max-width: 56ch; }
+.club .price { font-family: var(--font-display); font-size: 52px; line-height: 1; text-align: right; }
+.club .price small { display: block; font-family: var(--font-body); font-size: 13px; color: var(--ink-mute); }
+form.join { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+form.join input { flex: 1 1 220px; min-width: 0; background: var(--cacao); color: var(--ink); border: 1px solid var(--card-line); border-radius: 999px; padding: 11px 18px; font: inherit; font-size: 15px; }
+.joined { margin-top: 12px; font-size: 14px; color: var(--saffron); }
+@media (max-width: 760px) { .club { grid-template-columns: 1fr; padding: 28px; } .club .price { text-align: left; } }
+
+/* cart drawer */
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%); background: var(--cacao-2); border-left: 1px solid var(--line); z-index: 20; padding: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 24px) calc(env(safe-area-inset-bottom, 0px) + 24px) 24px; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; box-shadow: -20px 0 40px rgba(0,0,0,.35); }
+.drawer header { display: flex; justify-content: space-between; align-items: center; }
+.drawer h2 { font-size: 32px; }
+.x { background: transparent; border: 0; color: var(--ink-soft); font-size: 24px; line-height: 1; }
+.items { overflow: auto; display: grid; gap: 12px; align-content: start; }
+.item { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border-bottom: 1px solid var(--card-line); padding-bottom: 10px; }
+.item small { display: block; color: var(--ink-mute); }
+.rm { background: none; border: 0; color: var(--ink-mute); font-size: 12px; text-decoration: underline; padding: 0; }
+.drawer footer { display: grid; gap: 10px; font-size: 14px; }
+.drawer .tot { display: flex; justify-content: space-between; font-size: 16px; }
+.drawer .soon { font-size: 13px; color: var(--ink-mute); }
+
+footer.site { border-top: 1px solid var(--line); }
+footer.site .wrap { padding-block: 40px 56px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; font-size: 14px; color: var(--ink-mute); }
+footer.site .mark { font-size: 22px; color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .boxart img { animation: settle .9s cubic-bezier(.2,.8,.2,1) both; }
+  .tagline { animation: reveal 2.6s ease-out 1.2s both; }
+  @keyframes reveal { from { opacity: 0; letter-spacing: .3em; filter: blur(6px); } to { opacity: 1; letter-spacing: .04em; filter: none; } }
+  @keyframes settle { from { transform: translateY(-14px) scale(.97); opacity: .0; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .bgvideo { display: none; }
+  .hero { background: #1F130E url("media/hero-poster.jpg") center / cover; }
+}
+</style>
+
+<p style="margin:0;padding:7px 16px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);background:var(--cacao-2)">Concept website · portfolio project · not a real shop · Variant 1 · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="index.html">Final version</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" href="hedonist-market-analysis.pdf" target="_blank" rel="noopener">Market analysis (PDF)</a></p>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Hedonist <i>Chocolate</i></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#build">Build a box</a>
+      <a href="#story">Our story</a>
+      <a href="#gifts">Gifts</a>
+      <a href="#delivery">Delivery</a>
+    </nav>
+    <button class="cartbtn" id="cartBtn" aria-controls="drawer">Bag <b class="num" id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <video class="bgvideo" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Handmade in Los Angeles · small batches</p>
+        <h1 style="margin-top:16px">Chocolate <span class="ig" style="--i:0">the</span> <span class="ig" style="--i:1">way</span> <span class="ig" style="--i:2">it</span> <span class="ig" style="--i:3">is</span> <span class="ig" style="--i:4">served</span> <em>at our table</em></h1>
+        <p class="lede">Chocolate for people who take pleasure seriously. Every bonbon is made by hand in small batches, with French technique, California pistachios and dates, and the spices of the East.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#build">Build your box</a>
+          <a class="btn ghost" href="#collections">See the flavors</a>
+        </div>
+        <div class="facts"><span>Every flavor lists its ingredients</span><span>No-melt delivery across LA</span><span>Pickup at the studio</span></div>
+      </div>
+      <figure class="boxart"><img src="media/box.jpg" width="1200" height="900" alt="An open gift box of dark and white chocolate truffles"><figcaption>A box of twelve · Silk Road</figcaption></figure>
+    </div>
+    <p class="tagline" aria-hidden="true">Chocolate is <em>Hedonist</em></p>
+    <button class="soundbtn" id="soundBtn" aria-pressed="false" aria-label="Play background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundLabel">Sound</span></button>
+  </section>
+
+  <div class="girih" aria-hidden="true"></div>
+
+  <section class="band" aria-label="A note from our founder">
+    <div class="wrap founder">
+      <img src="media/founder.jpg" width="600" height="800" loading="lazy" alt="Mrs. Katherine, founder of Hedonist Chocolate, in a brown apron holding a wooden spoon in her chocolate workshop" style="display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;border-radius:160px 160px 12px 12px;border:1px solid var(--band-line)">
+      <div>
+        <p class="eyebrow" style="color:var(--pomegranate)">From the kitchen</p>
+        <blockquote style="margin-top:14px">“My grandmother never measured saffron. She said you add it until the room smells like a celebration. I still make every batch that way.”</blockquote>
+        <p class="sig"><b>Mrs. Katherine</b>, founder and chocolatier · Samarkand → Los Angeles</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="collections">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Collections</p>
+        <h2>Eighteen bonbons, three ways in</h2>
+        <p>Start with the classics, try what Los Angeles is craving this year, or travel the Silk Road with the recipes our family brought with it.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Collections">
+        <button class="tab" role="tab" id="tab-classic" data-line="classic" aria-selected="false">Classics</button>
+        <button class="tab" role="tab" id="tab-trend" data-line="trend" aria-selected="false">This season</button>
+        <button class="tab" role="tab" id="tab-silk" data-line="silk" aria-selected="true">Silk Road</button>
+      </div>
+      <p class="linenote" id="lineNote"></p>
+      <div class="grid" id="flavorGrid" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="build" style="background:var(--cacao-2)">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Build a box</p>
+        <h2>Choose every piece yourself</h2>
+        <p>Pick a size, then tap flavors to fill the box. Tap a filled place to empty it. The price is for the box, whatever you put in it.</p>
+      </div>
+      <div class="builder">
+        <div>
+          <div class="sizes" id="sizes"></div>
+          <div class="slots" id="slots" aria-label="Your box"></div>
+          <div class="picker" id="picker" aria-label="Flavors to add"></div>
+        </div>
+        <aside class="summary" aria-live="polite">
+          <p class="eyebrow">Your box</p>
+          <p class="big num" id="boxPrice">$44</p>
+          <p class="hint num" id="boxFill">0 of 12 placed</p>
+          <ul id="boxList"></ul>
+          <button class="btn solid" id="addBox" disabled>Add box to bag</button>
+          <button class="btn ghost" id="fillBox">Fill the rest with our picks</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="story">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow" style="color:var(--pomegranate)">Our story</p>
+        <h2>A tradition you can taste, not just read about</h2>
+      </div>
+      <div class="story">
+        <article>
+          <img src="media/story-1.jpg" width="800" height="600" loading="lazy" alt="Bonbons on a wooden board beside a clay mortar and vase">
+          <h3>The name</h3>
+          <p>A hedonist lives for pleasure, and we think a good chocolate is one of the simplest. Our boxes are built for sharing it: a little of everything, enough for the whole table.</p>
+        </article>
+        <article>
+          <img src="media/story-2.jpg" width="800" height="600" loading="lazy" alt="Dark chocolate pralines drizzled with chocolate">
+          <h3>The recipes</h3>
+          <p>The apricot and walnut praline is what the family made in Samarkand for every Nowruz table, rolled by hand the night before. We changed only one thing: it is now wrapped in 66% dark chocolate.</p>
+        </article>
+        <article>
+          <img src="media/story-3.jpg" width="800" height="600" loading="lazy" alt="Dark chocolates in low light">
+          <h3>The ingredients</h3>
+          <p>Pistachios from California’s Central Valley and Medjool dates from the Coachella Valley, with saffron from Khorasan, cardamom from Guatemala and rose from Kashan. Couverture: single-origin Ecuadorian cacao.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gifts">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Gifts and occasions</p>
+        <h2>For the days the table is set</h2>
+        <p>Every gift ships in our keepsake box with a handwritten card. Prices and lead times are shown up front.</p>
+      </div>
+      <div class="gifts">
+        <article class="gift"><img src="media/gift-nowruz.jpg" width="800" height="500" loading="lazy" alt="Chocolate squares topped with gold flakes"><h3>Nowruz</h3><p>Spring new year box: saffron, rose, pomegranate and sprouted-wheat colors on the lid.</p><div class="meta"><span>from <b class="num">$58</b></span><span>Mar 1–21</span></div></article>
+        <article class="gift"><img src="media/gift-eid.jpg" width="800" height="500" loading="lazy" alt="Truffles in a wooden gift box"><h3>Ramadan &amp; Eid</h3><p>Dates and chocolate for iftar tables, in boxes of 12 or 24. Ask about our ingredients sheet.</p><div class="meta"><span>from <b class="num">$44</b></span><span>2 days</span></div></article>
+        <article class="gift"><img src="media/gift-wedding.jpg" width="800" height="500" loading="lazy" alt="Close-up of striped chocolate truffles"><h3>Weddings</h3><p>Favors of two bonbons with your names on the band, from 50 guests.</p><div class="meta"><span>from <b class="num">$7 / guest</b></span><span>3 weeks</span></div></article>
+        <article class="gift"><img src="media/gift-corporate.jpg" width="800" height="500" loading="lazy" alt="Glossy red bonbons on a glass stand"><h3>For companies</h3><p>Your logo on the sleeve, delivery to many addresses, one invoice. Free proof of the design.</p><div class="meta"><span>from <b class="num">$24 / box</b></span><span>2 weeks</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="delivery" style="background:var(--cacao-2)">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="eyebrow">Delivery</p>
+        <h2>Know the cost before the bag</h2>
+      </div>
+      <div class="deliv">
+        <div class="tablebox">
+          <table>
+            <thead><tr><th>Area</th><th>When</th><th class="r">Cost</th></tr></thead>
+            <tbody>
+              <tr><td>Studio pickup</td><td>Same day, 30 min after order</td><td class="r num">Free</td></tr>
+              <tr><td>Westside, Beverly Hills, Hollywood</td><td>Same day if ordered by 1 pm</td><td class="r num">$12</td></tr>
+              <tr><td>Downtown, Pasadena, Valley</td><td>Same day if ordered by 1 pm</td><td class="r num">$15</td></tr>
+              <tr><td>Rest of California</td><td>Next day, cold pack</td><td class="r num">$18</td></tr>
+              <tr><td>Rest of the US</td><td>2 days, cold pack</td><td class="r num">$25</td></tr>
+              <tr><td>Orders over $150</td><td>Any of the above</td><td class="r num">Free</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="promise">
+          <div><h3>It will not melt</h3><p>From May to October we ship in insulated boxes with cold packs. If a box arrives soft, we send a new one.</p></div>
+          <div><h3>You know what is inside</h3><p>Each flavor lists ingredients and allergens. Most bonbons contain dairy and are made in a kitchen that handles nuts and sesame.</p></div>
+          <div><h3>Write to a person</h3><p>hello@hedonistchocolate.example · (213) 555-0142 · Arts District, Los Angeles</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="club">
+    <div class="wrap">
+      <div class="club">
+        <div>
+          <p class="eyebrow">Seasons of the East</p>
+          <h2>A new box every month</h2>
+          <p>Twelve bonbons from the season’s flavors, a card with the story behind them, and first choice of the Nowruz box. Pause or cancel any time from your account.</p>
+          <form class="join" id="joinForm">
+            <label for="joinEmail" class="eyebrow" style="flex-basis:100%;color:var(--ink-mute)">Get the first letter</label>
+            <input id="joinEmail" type="email" required placeholder="you@email.com" autocomplete="email">
+            <button class="btn solid" type="submit">Join the list</button>
+          </form>
+          <p class="joined" id="joined" hidden>Thank you. This is a concept site, so your email is not saved.</p>
+        </div>
+        <p class="price num">$48<small>per month, 12 pieces</small></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="girih" aria-hidden="true"></div>
+<footer class="site">
+  <div class="wrap">
+    <a class="mark" href="#top">Hedonist <i>Chocolate</i></a>
+    <p>Handmade in Los Angeles, California<br>Arts District, Los Angeles</p>
+    <p>Concept website, made as a portfolio project. The brand, founder, story, quote, prices and contact details are fictional, and nothing is sold here.<br>Product photos and video: <a href="https://www.pexels.com">Pexels</a> (stock images, not this brand’s products). Founder portrait: AI-generated, not a real person.<br>Music: “Eastern Reflections” by Sonican, <a href="https://pixabay.com/music/ambient-eastern-reflections-calm-desert-loop-373280/">Pixabay</a>.</p>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer" hidden aria-label="Your bag">
+  <header><h2>Your bag</h2><button class="x" id="closeCart" aria-label="Close bag">×</button></header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="tot"><span>Subtotal</span><b class="num" id="subtotal">$0</b></div>
+    <p class="soon">Delivery is added by area (see the table on the page). This is a concept site, so checkout is turned off.</p>
+  </footer>
+</aside>
+
+<script>
+(function () {
+  const F = [
+    { id: 'salt', line: 'classic', name: 'Sea Salt Caramel', notes: 'Soft burnt-sugar caramel, Maldon salt, 66% dark shell.', ing: 'Dark chocolate, cream, sugar, butter, sea salt', alg: 'Dairy', c1: '#3B2216', c2: '#C98A3E' },
+    { id: 'hazel', line: 'classic', name: 'Hazelnut Praline', notes: 'Crunchy roasted hazelnut praline in milk chocolate.', ing: 'Milk chocolate, hazelnuts, sugar, feuilletine', alg: 'Dairy, tree nuts, gluten', c1: '#6B4128', c2: '#B9844F' },
+    { id: 'rasp', line: 'classic', name: 'Raspberry', notes: 'Bright raspberry ganache, a little lemon.', ing: 'Dark chocolate, raspberry purée, cream, lemon', alg: 'Dairy', c1: '#7E1F33', c2: '#E2627A' },
+    { id: 'pass', line: 'classic', name: 'Passion Fruit', notes: 'Tart passion fruit caramel under a yellow dome.', ing: 'White chocolate, passion fruit, cream, sugar', alg: 'Dairy', c1: '#C98A1B', c2: '#F2CF5B' },
+    { id: 'esp', line: 'classic', name: 'Espresso', notes: 'Silver Lake roasted espresso ganache, dark and short.', ing: 'Dark chocolate, cream, espresso', alg: 'Dairy', c1: '#24140D', c2: '#6A4A35' },
+    { id: 'dark', line: 'classic', name: '70% Ganache', notes: 'Plain, deep, single-origin dark chocolate ganache.', ing: 'Dark chocolate 70%, cream, invert sugar', alg: 'Dairy', c1: '#1E110B', c2: '#4E3426' },
+    { id: 'kataifi', line: 'trend', name: 'Pistachio Kataifi', notes: 'The crunchy “Dubai” filling: pistachio cream and toasted kataifi.', ing: 'Milk chocolate, pistachio, kataifi pastry, butter, tahini', alg: 'Dairy, tree nuts, gluten, sesame', c1: '#3E5B2F', c2: '#B7C77A' },
+    { id: 'matcha', line: 'trend', name: 'Matcha', notes: 'Ceremonial matcha ganache, grassy and calm.', ing: 'White chocolate, matcha, cream', alg: 'Dairy', c1: '#55713A', c2: '#A9C47C' },
+    { id: 'yuzu', line: 'trend', name: 'Yuzu', notes: 'Sharp yuzu caramel, white and dark layers.', ing: 'Dark & white chocolate, yuzu juice, cream, sugar', alg: 'Dairy', c1: '#D7A928', c2: '#F6E27D' },
+    { id: 'lav', line: 'trend', name: 'Lavender Honey', notes: 'Lavender-steeped cream, wildflower honey.', ing: 'Milk chocolate, cream, honey, lavender', alg: 'Dairy', c1: '#6A5A8E', c2: '#B9A9DA' },
+    { id: 'chili', line: 'trend', name: 'Ancho & Hot Honey', notes: 'Smoky ancho chili, honey heat, dark shell.', ing: 'Dark chocolate, cream, honey, ancho chili', alg: 'Dairy', c1: '#7A2A1A', c2: '#D86B3D' },
+    { id: 'tira', line: 'trend', name: 'Tiramisu', notes: 'Mascarpone ganache, coffee, a cocoa-dusted top.', ing: 'White chocolate, mascarpone, coffee, cocoa, ladyfinger crumb', alg: 'Dairy, egg, gluten', c1: '#8A6243', c2: '#E8D3B5' },
+    { id: 'saffron', line: 'silk', name: 'Saffron & Honey', notes: 'Saffron steeped overnight in cream, wildflower honey.', ing: 'White chocolate, cream, honey, saffron', alg: 'Dairy', c1: '#C9741B', c2: '#F3B640', tag: 'Signature' },
+    { id: 'rose', line: 'silk', name: 'Rose & Pistachio', notes: 'California pistachio gianduja and a breath of rosewater.', ing: 'Milk chocolate, pistachio, rosewater, sugar', alg: 'Dairy, tree nuts', c1: '#B04A64', c2: '#E9A3B5' },
+    { id: 'cardamom', line: 'silk', name: 'Cardamom Coffee', notes: 'Coffee the way it is poured at home: thick, with green cardamom.', ing: 'Dark chocolate, cream, coffee, cardamom', alg: 'Dairy', c1: '#3A2418', c2: '#8C6A3C' },
+    { id: 'date', line: 'silk', name: 'Medjool & Tahini', notes: 'Coachella Valley Medjool date caramel over toasted tahini.', ing: 'Dark chocolate, Medjool dates, tahini, cream, sea salt', alg: 'Dairy, sesame', c1: '#5A3320', c2: '#B78A55' },
+    { id: 'pom', line: 'silk', name: 'Pomegranate', notes: 'Sweet-sour pomegranate ganache in a ruby shell.', ing: 'Dark chocolate, pomegranate juice and molasses, cream', alg: 'Dairy', c1: '#8E1C2C', c2: '#D9465A' },
+    { id: 'apricot', line: 'silk', name: 'Apricot & Walnut', notes: 'Family recipe: dried apricot and walnut praline.', ing: 'Dark chocolate, dried apricot, walnuts, sugar', alg: 'Tree nuts', c1: '#C2682B', c2: '#EFA66A', tag: 'Family recipe' }
+  ];
+  const LINES = {
+    classic: 'The flavors people give without thinking twice. Made to the same standard as everything else.',
+    trend: 'What Los Angeles is asking for this year: the crunchy pistachio “Dubai” filling, matcha, yuzu, florals and a little heat.',
+    silk: 'Our signature line. Spices, fruit and nuts from the Silk Road, paired with what California grows best.'
+  };
+  const SIZES = [{ n: 6, price: 24, label: 'First taste' }, { n: 12, price: 44, label: 'For the table' }, { n: 24, price: 82, label: 'For a celebration' }];
+  const PRICE_EACH = 3.5;
+  const byId = Object.fromEntries(F.map((f) => [f.id, f]));
+  const $ = (s) => document.querySelector(s);
+  const money = (v) => '$' + (Number.isInteger(v) ? v : v.toFixed(2));
+  const bonbon = (f, cls = '') => { const d = document.createElement('span'); d.className = 'bb ' + cls; d.style.setProperty('--c1', f.c1); d.style.setProperty('--c2', f.c2); d.setAttribute('aria-hidden', 'true'); return d; };
+
+  // state
+  const state = { line: 'silk', size: 12, box: [], cart: [] };
+  try { const saved = JSON.parse(localStorage.getItem('hedonist-bag') || '[]'); if (Array.isArray(saved)) state.cart = saved; } catch (e) {}
+  const saveCart = () => { try { localStorage.setItem('hedonist-bag', JSON.stringify(state.cart)); } catch (e) {} };
+
+  // collections
+  function renderLine() {
+    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.line === state.line)));
+    $('#lineNote').textContent = LINES[state.line];
+    const grid = $('#flavorGrid'); grid.textContent = '';
+    grid.setAttribute('aria-labelledby', 'tab-' + state.line);
+    F.filter((f) => f.line === state.line).forEach((f) => {
+      const c = document.createElement('article'); c.className = 'card';
+      c.appendChild(bonbon(f, 'dome'));
+      const h = document.createElement('h3'); h.textContent = f.name;
+      if (f.tag) { const t = document.createElement('span'); t.className = 'tag'; t.textContent = f.tag; h.appendChild(t); }
+      const n = document.createElement('p'); n.className = 'notes'; n.textContent = f.notes;
+      const dl = document.createElement('dl');
+      [['Inside', f.ing], ['Allergens', f.alg]].forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+      const row = document.createElement('div'); row.className = 'row';
+      const p = document.createElement('span'); p.className = 'price num'; p.textContent = money(PRICE_EACH) + ' a piece';
+      const a = document.createElement('button'); a.className = 'add'; a.textContent = 'Add to box'; a.dataset.id = f.id;
+      a.addEventListener('click', () => { addToBox(f.id); document.getElementById('build').scrollIntoView({ behavior: 'smooth' }); });
+      row.append(p, a);
+      c.append(h, n, dl, row); grid.appendChild(c);
+    });
+  }
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { state.line = t.dataset.line; renderLine(); }));
+
+  // builder
+  function addToBox(id) { if (state.box.length < state.size) { state.box.push(id); renderBox(); } }
+  function renderBox() {
+    const sz = SIZES.find((s) => s.n === state.size);
+    const sizes = $('#sizes'); sizes.textContent = '';
+    SIZES.forEach((s) => {
+      const b = document.createElement('button'); b.className = 'size'; b.setAttribute('aria-pressed', String(s.n === state.size));
+      b.textContent = s.n + ' pieces · ' + money(s.price);
+      const sm = document.createElement('small'); sm.textContent = s.label; b.appendChild(sm);
+      b.addEventListener('click', () => { state.size = s.n; state.box = state.box.slice(0, s.n); renderBox(); });
+      sizes.appendChild(b);
+    });
+    const slots = $('#slots'); slots.textContent = '';
+    for (let i = 0; i < state.size; i++) {
+      const s = document.createElement('button'); s.className = 'slot';
+      const id = state.box[i];
+      if (id) { s.appendChild(bonbon(byId[id], 'dome')); s.setAttribute('aria-label', byId[id].name + ', tap to remove'); s.addEventListener('click', () => { state.box.splice(i, 1); renderBox(); }); }
+      else { s.setAttribute('aria-label', 'Empty place'); s.disabled = true; }
+      slots.appendChild(s);
+    }
+    const picker = $('#picker'); picker.textContent = '';
+    F.forEach((f) => {
+      const b = document.createElement('button'); b.className = 'pick'; b.disabled = state.box.length >= state.size;
+      b.appendChild(bonbon(f)); b.appendChild(document.createTextNode(f.name));
+      b.addEventListener('click', () => addToBox(f.id)); picker.appendChild(b);
+    });
+    $('#boxPrice').textContent = money(sz.price);
+    $('#boxFill').textContent = state.box.length + ' of ' + state.size + ' placed';
+    const counts = {}; state.box.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+    const ul = $('#boxList'); ul.textContent = '';
+    Object.entries(counts).forEach(([id, n]) => { const li = document.createElement('li'); li.textContent = n + ' × ' + byId[id].name; ul.appendChild(li); });
+    $('#addBox').disabled = state.box.length < state.size;
+    $('#addBox').textContent = state.box.length < state.size ? 'Fill the box to add it' : 'Add box to bag';
+  }
+  $('#fillBox').addEventListener('click', () => {
+    const picks = ['saffron', 'rose', 'salt', 'kataifi', 'cardamom', 'date', 'hazel', 'pom', 'apricot', 'rasp', 'yuzu', 'esp'];
+    let k = 0; while (state.box.length < state.size) { state.box.push(picks[k % picks.length]); k++; }
+    renderBox();
+  });
+  $('#addBox').addEventListener('click', () => {
+    const sz = SIZES.find((s) => s.n === state.size);
+    state.cart.push({ title: 'Box of ' + sz.n, detail: [...new Set(state.box)].map((id) => byId[id].name).join(', '), price: sz.price });
+    state.box = []; saveCart(); renderBox(); renderCart(); openCart();
+  });
+
+  // cart
+  const drawer = $('#drawer');
+  function openCart() { drawer.hidden = false; $('#closeCart').focus(); }
+  function closeCart() { drawer.hidden = true; $('#cartBtn').focus(); }
+  function renderCart() {
+    $('#cartCount').textContent = state.cart.length;
+    const items = $('#items'); items.textContent = '';
+    if (!state.cart.length) { const p = document.createElement('p'); p.className = 'soon'; p.textContent = 'Your bag is empty. Build a box to start.'; items.appendChild(p); }
+    state.cart.forEach((it, i) => {
+      const row = document.createElement('div'); row.className = 'item';
+      const l = document.createElement('div'); l.textContent = it.title; const sm = document.createElement('small'); sm.textContent = it.detail; l.appendChild(sm);
+      const r = document.createElement('div'); r.style.textAlign = 'right'; r.className = 'num'; r.textContent = money(it.price);
+      const rm = document.createElement('button'); rm.className = 'rm'; rm.textContent = 'Remove'; rm.addEventListener('click', () => { state.cart.splice(i, 1); saveCart(); renderCart(); });
+      r.appendChild(document.createElement('br')); r.appendChild(rm);
+      row.append(l, r); items.appendChild(row);
+    });
+    $('#subtotal').textContent = money(state.cart.reduce((s, it) => s + it.price, 0));
+  }
+  $('#cartBtn').addEventListener('click', openCart);
+  $('#closeCart').addEventListener('click', closeCart);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeCart(); });
+
+  $('#joinForm').addEventListener('submit', (e) => { e.preventDefault(); $('#joined').hidden = false; });
+
+  // background music: starts only on tap, fades in, loops gaplessly through Web Audio
+  const soundBtn = $('#soundBtn');
+  let audioCtx = null, gain = null, playing = false;
+  soundBtn.addEventListener('click', async () => {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        gain = audioCtx.createGain(); gain.gain.value = 0; gain.connect(audioCtx.destination);
+        const data = await fetch('media/music.mp3').then((r) => r.arrayBuffer());
+        const buf = await audioCtx.decodeAudioData(data);
+        const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain); src.start();
+      }
+      playing = !playing;
+      if (playing) await audioCtx.resume();
+      const now = audioCtx.currentTime;
+      gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(playing ? 0.35 : 0, now + (playing ? 3 : 1.2));
+      soundBtn.setAttribute('aria-pressed', String(playing));
+      soundBtn.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+      $('#soundLabel').textContent = playing ? 'Sound on' : 'Sound';
+    } catch (e) { soundBtn.hidden = true; }
+  });
+
+  renderLine(); renderBox(); renderCart();
+})();
+</script>
+
+</body></html>
